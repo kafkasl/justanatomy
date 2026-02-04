@@ -1,26 +1,46 @@
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=64"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "justanatomy"
-version = "0.1.0"
+dynamic = ["version"]
 description = "Minimal notebook-first anatomy atlas (static + 3D)"
 readme = "README.md"
 requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+authors = [{name = "Pol Alvarez", email = "pol@fewsats.com"}]
+keywords = ['anatomy,', 'atlas,', 'jupyter,', 'pyvista,', 'nbdev']
+classifiers = ["Natural Language :: English", "Intended Audience :: Developers", "Development Status :: 2 - Pre-Alpha", "Programming Language :: Python :: 3", "Programming Language :: Python :: 3 :: Only"]
 dependencies = [
-  "requests>=2.31",
-  "tqdm>=4.66",
-  "pillow>=10.0",
+    "ipykernel>=7.1.0",
+    "pillow>=12.1.0",
+    "requests>=2.32.5",
+    "tqdm>=4.67.2",
 ]
+
 [project.optional-dependencies]
 mesh = [
-  "pyvista>=0.45",
-  "panel>=1.3",
-  "trame>=3.5",
+    "pyvista",
+    "pyvista[jupyter]",
 ]
 dev = [
-  "nbdev>=2.3.34",
-  "jupyterlab>=4.0",
-  "nbformat>=5.9",
+    "fastcore",
+    "nbdev",
 ]
+
+[project.urls]
+Repository = "https://github.com/kafkasl/justanatomy"
+Documentation = "https://github.com/justanatomy"
+
+[project.entry-points.nbdev]
+justanatomy = "justanatomy._modidx:d"
+
+[tool.setuptools.dynamic]
+version = {attr = "justanatomy.__version__"}
+
+[tool.setuptools.packages.find]
+include = ["justanatomy"]
+
+[tool.nbdev]
+custom_sidebar = false

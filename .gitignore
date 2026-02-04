@@ -1,0 +1,30 @@
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage*
+htmlcov/
+
+# Packaging
+*.egg-info/
+build/
+dist/
+
+# Environments
+.venv/
+venv/
+.python-version
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Local renders / outputs
+out_highlight.png
+render.png
+render_*.png
+nbs/out_highlight.png
